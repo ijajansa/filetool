@@ -17,3 +17,10 @@
 
 # OS
 .DS_Store
+
+# AI coding tools - not required in production
+backend/.agents/
+backend/.claude/
+backend/.mcp.json
+backend/AGENTS.md
+backend/CLAUDE.md
