@@ -31,6 +31,7 @@
     @endif
     <link rel="icon" href="{{ \App\Services\WebsiteSettings::assetUrl('favicon', $website) }}" sizes="any">
     <link rel="stylesheet" href="{{ asset('css/filetool.css') }}">
+    <meta name="google-adsense-account" content="ca-pub-3917531026488943">
     @stack('styles')
 </head>
 <body class="public-site">
