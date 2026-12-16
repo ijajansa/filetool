@@ -1,0 +1,20 @@
+[90m= [39m[34;4mIlluminate\Database\Eloquent\Collection[39;24m {#7997
+    [34mall[39m: [
+      [34;4mSpatie\Permission\Models\Role[39;24m {#8003
+        [34mid[39m: [35m2[39m,
+        [34mname[39m: [32m"[39m[32mAdmin[39m[32m"[39m,
+      },
+      [34;4mSpatie\Permission\Models\Role[39;24m {#8010
+        [34mid[39m: [35m4[39m,
+        [34mname[39m: [32m"[39m[32mCustomer[39m[32m"[39m,
+      },
+      [34;4mSpatie\Permission\Models\Role[39;24m {#8000
+        [34mid[39m: [35m3[39m,
+        [34mname[39m: [32m"[39m[32mStaff[39m[32m"[39m,
+      },
+      [34;4mSpatie\Permission\Models\Role[39;24m {#7998
+        [34mid[39m: [35m1[39m,
+        [34mname[39m: [32m"[39m[32mSuper Admin[39m[32m"[39m,
+      },
+    ],
+  }

@@ -1,0 +1,22 @@
+# Virtual environments
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Environment
+.env
+.env.*
+
+# Runtime files
+*.sqlite
+*.db
+storage/uploads/*
+storage/processed/*
+storage/tmp/
+
+# Logs
+*.log
