@@ -13,8 +13,11 @@
 <body class="admin-site">
     <a class="skip-link" href="#admin-content">Skip to content</a>
     <div class="admin-shell">
-        <aside class="admin-sidebar">
-            <a class="admin-brand" href="{{ route('home') }}" aria-label="{{ $siteBrand['name'] }} home"><x-brand :website="$siteBrand" /></a>
+        <aside class="admin-sidebar" id="admin-sidebar" aria-label="Admin navigation">
+            <div class="admin-sidebar-heading">
+                <a class="admin-brand" href="{{ route('home') }}" aria-label="{{ $siteBrand['name'] }} home"><x-brand :website="$siteBrand" /></a>
+                <button class="admin-sidebar-close" id="admin-sidebar-close" type="button" aria-label="Close navigation" hidden>Close</button>
+            </div>
             <nav class="admin-nav" aria-label="Admin navigation">
                 @can('dashboard.view')
                     <a href="{{ route('admin.dashboard') }}" @if(request()->routeIs('admin.dashboard')) aria-current="page" @endif>
@@ -65,18 +68,26 @@
                 View website <x-ui-icon name="arrow_outward" />
             </a>
         </aside>
+        <button class="admin-sidebar-backdrop" id="admin-sidebar-backdrop" type="button" aria-label="Close navigation" hidden></button>
 
         <div class="admin-main">
             <header class="admin-topbar">
+                <button class="admin-menu-button" id="admin-menu-button" type="button" aria-controls="admin-sidebar" aria-expanded="false" hidden>Menu</button>
                 <span class="admin-context">Admin <span aria-hidden="true">/</span> <strong>@yield('section', 'Overview')</strong></span>
-                <div class="admin-account">
-                    <span class="admin-avatar" aria-hidden="true">{{ Str::upper(Str::substr(auth()->user()->name, 0, 1)) }}</span>
-                    <span class="admin-account-name">{{ auth()->user()->name }}</span>
-                    <form method="POST" action="{{ route('admin.logout') }}">
-                        @csrf
-                        <button class="button admin-button-secondary" type="submit">Sign out</button>
-                    </form>
-                </div>
+                <details class="admin-account-menu">
+                    <summary aria-label="Account menu">
+                        <span class="admin-avatar" aria-hidden="true">{{ Str::upper(Str::substr(auth()->user()->name, 0, 1)) }}</span>
+                        <span class="admin-account-name">{{ auth()->user()->name }}</span>
+                        <span class="admin-account-chevron" aria-hidden="true">▾</span>
+                    </summary>
+                    <div class="admin-account-dropdown">
+                        <a href="{{ route('admin.profile.edit') }}" @if(request()->routeIs('admin.profile.*')) aria-current="page" @endif>Account settings</a>
+                        <form method="POST" action="{{ route('admin.logout') }}">
+                            @csrf
+                            <button type="submit">Sign out</button>
+                        </form>
+                    </div>
+                </details>
             </header>
 
             <main id="admin-content" class="admin-content">
@@ -84,6 +95,7 @@
             </main>
         </div>
     </div>
+    <script type="module" src="{{ asset('js/admin-menu.js') }}"></script>
     @stack('scripts')
 </body>
 </html>

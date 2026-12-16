@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\MonetizationController;
 use App\Http\Controllers\Admin\ProcessingJobController;
+use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\StaffAccessController;
 use App\Http\Controllers\Admin\SystemControlController;
 use App\Http\Controllers\Admin\ToolController;
@@ -99,6 +100,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
     });
 
     Route::middleware(['auth', 'admin.access'])->group(function () {
+        Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+        Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
         Route::get('/dashboard', [DashboardController::class, 'index'])
             ->middleware('permission:dashboard.view')
             ->name('dashboard');

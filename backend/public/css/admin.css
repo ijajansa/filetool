@@ -73,10 +73,22 @@
 .admin-context { display: flex; align-items: center; gap: 9px; font-size: .9rem; color: var(--muted); }
 .admin-context > span { color: #8c829f; }
 .admin-context strong { color: var(--ink); }
-.admin-account { min-width: 0; display: flex; align-items: center; gap: 9px; }
+.admin-account-menu { position: relative; z-index: 5; }
+.admin-account-menu > summary { display: flex; align-items: center; gap: 9px; min-height: 42px; padding: 4px 8px; border: 1px solid transparent; border-radius: 11px; cursor: pointer; list-style: none; }
+.admin-account-menu > summary::-webkit-details-marker { display: none; }
+.admin-account-menu[open] > summary, .admin-account-menu > summary:hover { border-color: var(--line); background: var(--surface); }
 .admin-account-name { overflow: hidden; max-width: min(23vw, 220px); text-overflow: ellipsis; white-space: nowrap; font-size: .88rem; font-weight: 700; }
-.admin-account form { flex-shrink: 0; }
-.admin-account .button { min-height: 38px; padding: 7px 11px; margin-left: 5px; font-size: .8rem; }
+.admin-account-chevron { color: var(--muted); font-size: .85rem; }
+.admin-account-dropdown { position: absolute; top: calc(100% + 7px); right: 0; display: grid; min-width: 190px; padding: 6px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface); box-shadow: 0 12px 35px #291c441c; }
+.admin-account-dropdown a, .admin-account-dropdown button { display: block; width: 100%; padding: 10px 11px; border: 0; border-radius: 8px; background: transparent; color: var(--ink); text-align: left; font: inherit; text-decoration: none; cursor: pointer; }
+.admin-account-dropdown a:hover, .admin-account-dropdown button:hover { background: var(--admin-focus-bg); color: var(--accent); }
+.admin-account-dropdown [aria-current] { color: var(--accent); font-weight: 700; }
+.admin-account-dropdown form { margin: 0; border-top: 1px solid var(--line); }
+.admin-sidebar-heading { display: flex; align-items: center; justify-content: space-between; }
+.admin-menu-button, .admin-sidebar-close { min-height: 40px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; font-size: .88rem; font-weight: 700; cursor: pointer; }
+.admin-sidebar-close { display: none; }
+.admin-sidebar-backdrop { display: none; }
+.admin-sidebar-close[hidden], .admin-menu-button[hidden] { display: none !important; }
 .admin-avatar {
     display: grid;
     place-items: center;
@@ -369,20 +381,29 @@
 @media (max-width: 780px) {
     .admin-shell { display: block; }
     .admin-sidebar {
-        position: static;
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        align-items: center;
-        min-height: auto;
-        padding: 10px var(--admin-gutter) 8px;
-        border-right: 0;
-        border-bottom: 1px solid var(--line);
-        gap: 7px;
+        position: fixed;
+        z-index: 30;
+        inset: 0 auto 0 0;
+        display: flex;
+        width: min(310px, calc(100vw - 52px));
+        min-height: 100dvh;
+        padding: 20px 16px;
+        border-right: 1px solid var(--line);
+        box-shadow: 16px 0 42px #21152b20;
+        transform: translateX(-105%);
+        transition: transform .22s ease;
     }
-    .admin-brand { margin: 0; }
-    .admin-site-link { margin: 0; border: none; border-radius: 9px; min-height: 36px; padding: 4px 5px; font-size: .8rem; }
-    .admin-nav { grid-row: 2; grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px; }
-    .admin-nav a { min-height: 38px; padding: 5px 8px; gap: 5px; font-size: .82rem; }
+    .admin-sidebar.is-open { transform: translateX(0); }
+    .admin-sidebar-heading { width: 100%; margin-bottom: 25px; }
+    .admin-brand { margin: 0 8px; }
+    .admin-sidebar-close { display: inline-flex; align-items: center; }
+    .admin-sidebar-close[hidden] { display: none; }
+    .admin-nav { width: 100%; gap: 5px; }
+    .admin-nav a { min-height: 46px; padding: 9px 12px; }
+    .admin-site-link { width: 100%; margin-top: auto; border-top: 1px solid var(--line); border-radius: 0; font-size: .9rem; }
+    .admin-sidebar-backdrop.is-visible { position: fixed; z-index: 29; inset: 0; display: block; width: 100%; height: 100%; border: 0; background: #17112375; }
+    .admin-sidebar-backdrop[hidden] { display: none; }
+    .admin-menu-button:not([hidden]) { display: inline-flex; align-items: center; }
     .admin-topbar { min-height: 55px; }
 }
 
