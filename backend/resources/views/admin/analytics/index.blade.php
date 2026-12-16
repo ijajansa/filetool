@@ -89,7 +89,7 @@
 </section>
 
 <x-admin.analytics-table title="Traffic sources" label="Source" :headers="['Sessions', 'Page views']"
-    :rows="$sources->map(fn ($row) => [\App\Services\AnalyticsReport::SOURCES[$row->source], (int) $row->sessions, (int) $row->views])" />
+    :rows="$sources->map(fn ($row) => [\App\Services\AnalyticsReport::SOURCES[$row->source] ?? 'Unknown', (int) $row->sessions, (int) $row->views])" />
 
 <div class="analytics-breakdowns">
     <x-admin.analytics-table title="Top landing pages" label="Page" :headers="['Sessions']"
