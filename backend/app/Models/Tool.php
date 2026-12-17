@@ -62,7 +62,9 @@ class Tool extends Model
 
     public function scopeIndexableCatalog(Builder $query): Builder
     {
-        return $query->publicCatalog()->whereIn('python_task', array_keys(ProcessingTools::OPERATIONS));
+        return $query->publicCatalog()->where(fn (Builder $tools) => $tools
+            ->whereIn('python_task', array_keys(ProcessingTools::OPERATIONS))
+            ->orWhere('processing_type', 'calculator'));
     }
 
     public static function imagePdfReplacement(): ?self

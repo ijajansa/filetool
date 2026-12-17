@@ -102,6 +102,26 @@ class PublicController extends Controller
             return redirect()->route('tool.show', ['slug' => $replacement->slug], 301);
         }
 
+        if ($tool->processing_type === 'calculator') {
+            $requiresSignIn = ! $tool->permits(request()->user());
+            $seo = CatalogSeo::tool($tool, $tool->category);
+            $guide = $seo['guide'];
+            $description = $seo['intro'];
+            $calculator = $guide;
+            $relatedTools = Tool::publicCatalog()
+                ->where('category_id', $tool->category_id)
+                ->where('id', '!=', $tool->id)
+                ->with('category')
+                ->orderBy('sort_order')
+                ->limit(6)
+                ->get();
+            $campaigns = $tool->is_private ? collect() : $this->campaigns('tool');
+
+            return view('public.calculators.show', compact(
+                'tool', 'seo', 'guide', 'calculator', 'description', 'relatedTools', 'campaigns', 'requiresSignIn',
+            ));
+        }
+
         if (isset(CodeTools::OPERATIONS[$tool->python_task])) {
             $seo = CatalogSeo::tool($tool, $tool->category);
             $guide = $seo['guide'];
@@ -165,7 +185,7 @@ class PublicController extends Controller
             ->paginate(12)
             ->withQueryString();
 
-        $seo = CatalogSeo::page('Search Document, Image and Code Tools', 'Find the right document, image, formatter, or minifier tool on '.WebsiteSettings::current()['name'].'.');
+        $seo = CatalogSeo::page('Search Online Tools and Calculators', 'Find document converters, PDF and image tools, code formatters, or calculators for dates, percentages, tax, loans, and interest on '.WebsiteSettings::current()['name'].'.');
 
         return view('public.search', compact('tools', 'search', 'seo'));
     }

@@ -46,14 +46,16 @@ class CatalogSeo
         $categoryName = $category?->name ?? 'file tools';
         $guide = config('seo.guides')[$tool->python_task]
             ?? config('image_catalog.tools.'.$tool->python_task)
-            ?? config('code_catalog.tools.'.$tool->python_task);
+            ?? config('code_catalog.tools.'.$tool->python_task)
+            ?? config('calculator_catalog.tools.'.$tool->python_task);
         $intro = trim($tool->description ?? '');
         if ($intro === '') {
             $brand = WebsiteSettings::current()['name'];
             $intro = $guide['summary'] ?? "Explore {$name} in the {$categoryName} category on {$brand}.";
         }
         $url = filled($tool->slug) ? self::url('tool.show', ['slug' => $tool->slug]) : null;
-        $indexable = ! $tool->is_private && $tool->is_active && $category?->is_active && isset(ProcessingTools::OPERATIONS[$tool->python_task]);
+        $indexable = ! $tool->is_private && $tool->is_active && $category?->is_active
+            && (isset(ProcessingTools::OPERATIONS[$tool->python_task]) || $tool->processing_type === 'calculator');
         $canonical = $indexable ? $url : null;
         if ($indexable && $tool->slug === 'images-to-pdf' && $tool->python_task === 'images_to_pdf' && ($replacement = Tool::imagePdfReplacement())) {
             $canonical = $replacement->is_active && $replacement->category?->is_active && ! $replacement->is_private
@@ -80,10 +82,10 @@ class CatalogSeo
     /** @param Collection<int, Tool> $tools */
     public static function directory(Collection $tools): array
     {
-        $heading = 'All document, image, and code tools';
-        $intro = 'Browse online tools to convert documents, format and minify code, merge and edit PDFs, or crop, resize, scan, and convert images.';
+        $heading = 'All document, image, code, and calculator tools';
+        $intro = 'Browse online tools to convert documents, format and minify code, calculate dates, percentages, tax, loans, and interest, or merge PDFs and edit images.';
         $url = self::url('tools.index');
-        $seo = self::page('All Document, Image and Code Tools Online', $intro, $url, [
+        $seo = self::page('All Document, Image, Code and Calculator Tools Online', $intro, $url, [
             self::homeBreadcrumb(),
             ['name' => $heading, 'url' => $url],
         ]);

@@ -1,0 +1,202 @@
+<?php
+
+return [
+    'category' => [
+        'name' => 'Calculator & Converter Tools',
+        'slug' => 'calculator-converter-tools',
+        'description' => 'Calculate age, date differences, percentages, tax, discounts, loan repayments, and interest with free online calculators.',
+        'seo_title' => 'Free Online Calculators for Dates, Tax, Loans and Interest — fileTool',
+        'seo_description' => 'Use free online calculators for age, date differences, days, percentages, GST, VAT, discounts, EMI, loans, and simple or compound interest.',
+        'icon' => '🧮',
+        'sort_order' => 10,
+    ],
+    'tools' => [
+        'age_calculator' => [
+            'name' => 'Age Calculator', 'slug' => 'age-calculator', 'icon' => '🎂', 'featured' => true,
+            'seo_title' => 'Age Calculator: Calculate Your Exact Age Online — fileTool',
+            'seo_description' => 'Calculate your exact age in years, months, and days from your date of birth. Choose any date to find your age on that day.',
+            'summary' => 'Calculate your exact age in years, months, and days from your date of birth.',
+            'overview' => 'Find your chronological age between a date of birth and any selected end date. The result is broken into complete years, months, and days using calendar dates.',
+            'steps' => ['Enter your date of birth.', 'Choose the date to calculate your age on, or leave today selected.', 'Select Calculate age to see your age in years, months, and days.'],
+            'faqs' => [
+                ['question' => 'Can I calculate my age on a past date?', 'answer' => 'Yes. Set the “Age on” date to any date on or after your date of birth.'],
+                ['question' => 'Does this age calculator use calendar years?', 'answer' => 'Yes. It counts complete calendar years, months, and days between the selected dates.'],
+            ],
+            'fields' => [
+                ['name' => 'birth_date', 'label' => 'Date of birth', 'type' => 'date', 'required' => true],
+                ['name' => 'as_of', 'label' => 'Age on', 'type' => 'date', 'default' => 'today', 'required' => true],
+            ],
+        ],
+        'date_difference_calculator' => [
+            'name' => 'Date Difference Calculator', 'slug' => 'date-difference-calculator', 'icon' => '🗓️', 'featured' => true,
+            'seo_title' => 'Date Difference Calculator: Days Between Dates — fileTool',
+            'seo_description' => 'Calculate the number of days, weeks, and calendar months between two dates with this free online date difference calculator.',
+            'summary' => 'Find the time between two dates in days, weeks, and calendar months.',
+            'overview' => 'Compare two calendar dates to calculate elapsed days and weeks. The calculator also reports the difference in complete calendar months.',
+            'steps' => ['Choose a start date.', 'Choose an end date.', 'Calculate the elapsed time between the two dates.'],
+            'faqs' => [
+                ['question' => 'Is the end date included in the day count?', 'answer' => 'The result is elapsed days, so the start date is day zero. Add one day if you need an inclusive count of both endpoints.'],
+                ['question' => 'Can I enter the dates in reverse order?', 'answer' => 'Yes. The calculator uses the earlier date as the start and returns a nonnegative elapsed time.'],
+            ],
+            'fields' => [
+                ['name' => 'start_date', 'label' => 'Start date', 'type' => 'date', 'required' => true],
+                ['name' => 'end_date', 'label' => 'End date', 'type' => 'date', 'default' => 'today', 'required' => true],
+            ],
+        ],
+        'days_calculator' => [
+            'name' => 'Days Calculator', 'slug' => 'days-calculator', 'icon' => '📆', 'featured' => false,
+            'seo_title' => 'Days Calculator: Add or Subtract Days from a Date — fileTool',
+            'seo_description' => 'Add days to a date or subtract days from it with this free online date calculator. Get the resulting calendar date instantly.',
+            'summary' => 'Add days to a date or subtract days to find a past or future date.',
+            'overview' => 'Use a starting calendar date and a number of days to find a future or past date. The calculation accounts for month lengths and leap years.',
+            'steps' => ['Choose a starting date.', 'Enter how many days to add or subtract.', 'Select the direction and calculate the resulting date.'],
+            'faqs' => [
+                ['question' => 'Does the calculator account for leap years?', 'answer' => 'Yes. It uses calendar date arithmetic, including leap days and varying month lengths.'],
+                ['question' => 'Does adding zero days keep the same date?', 'answer' => 'Yes. A value of zero returns the starting date.'],
+            ],
+            'fields' => [
+                ['name' => 'start_date', 'label' => 'Starting date', 'type' => 'date', 'default' => 'today', 'required' => true],
+                ['name' => 'days', 'label' => 'Number of days', 'type' => 'number', 'min' => 0, 'step' => 1, 'default' => 30, 'required' => true],
+                ['name' => 'direction', 'label' => 'Action', 'type' => 'select', 'default' => 'add', 'options' => ['add' => 'Add days', 'subtract' => 'Subtract days']],
+            ],
+        ],
+        'percentage_calculator' => [
+            'name' => 'Percentage Calculator', 'slug' => 'percentage-calculator', 'icon' => '%', 'featured' => true,
+            'seo_title' => 'Percentage Calculator: Find Any Percent Online — fileTool',
+            'seo_description' => 'Calculate a percentage of a number, find what percent one number is of another, or calculate percentage change online for free.',
+            'summary' => 'Find a percentage of a value, compare values, or calculate percentage change.',
+            'overview' => 'Choose a common percentage calculation: find a percentage of a number, determine what percent one value is of another, or measure percentage increase or decrease.',
+            'steps' => ['Choose the type of percentage calculation.', 'Enter the requested values.', 'Select Calculate to view the result and formula.'],
+            'faqs' => [
+                ['question' => 'How do I calculate a percentage of a number?', 'answer' => 'Multiply the number by the percentage and divide by 100. For example, 20% of 50 is 10.'],
+                ['question' => 'How is percentage change calculated?', 'answer' => 'Subtract the starting value from the new value, divide by the absolute starting value, and multiply by 100.'],
+            ],
+            'fields' => [
+                ['name' => 'mode', 'label' => 'Calculation', 'type' => 'select', 'default' => 'of', 'options' => ['of' => 'What is X% of Y?', 'is' => 'X is what percent of Y?', 'change' => 'Percentage change from X to Y']],
+                ['name' => 'first_value', 'label' => 'Percentage (%)', 'type' => 'number', 'step' => 'any', 'default' => 20, 'required' => true],
+                ['name' => 'second_value', 'label' => 'Value', 'type' => 'number', 'step' => 'any', 'default' => 150, 'required' => true],
+            ],
+        ],
+        'gst_calculator' => [
+            'name' => 'GST Calculator', 'slug' => 'gst-calculator', 'icon' => '🧾', 'featured' => true,
+            'seo_title' => 'GST Calculator: Add or Remove GST Online — fileTool',
+            'seo_description' => 'Calculate goods and services tax (GST), including tax amount and total price. Add GST to a net price or extract GST from an inclusive price.',
+            'summary' => 'Calculate GST and the total price, or extract GST from a tax-inclusive amount.',
+            'overview' => 'Calculate goods and services tax from a net price or separate the tax portion from a GST-inclusive price. Enter the applicable rate for your location and transaction.',
+            'steps' => ['Enter the price and GST rate.', 'Choose whether the price already includes GST.', 'Calculate the GST amount and total or net price.'],
+            'faqs' => [
+                ['question' => 'What GST rate should I enter?', 'answer' => 'GST rates vary by country, region, product, and transaction. Enter the rate that applies to your specific purchase.'],
+                ['question' => 'Can I remove GST from an inclusive price?', 'answer' => 'Yes. Select the tax-inclusive option to separate the GST portion from the amount you entered.'],
+            ],
+            'fields' => [
+                ['name' => 'amount', 'label' => 'Amount', 'type' => 'number', 'min' => 0, 'step' => 'any', 'default' => 100, 'required' => true],
+                ['name' => 'rate', 'label' => 'GST rate (%)', 'type' => 'number', 'min' => 0, 'step' => 'any', 'default' => 10, 'required' => true],
+                ['name' => 'price_mode', 'label' => 'Price type', 'type' => 'select', 'default' => 'exclusive', 'options' => ['exclusive' => 'Price excludes GST', 'inclusive' => 'Price includes GST']],
+            ],
+        ],
+        'vat_calculator' => [
+            'name' => 'VAT Calculator', 'slug' => 'vat-calculator', 'icon' => '🧾', 'featured' => false,
+            'seo_title' => 'VAT Calculator: Add or Remove VAT Online — fileTool',
+            'seo_description' => 'Calculate value-added tax (VAT) and the total price, or extract VAT from a VAT-inclusive amount with this free online calculator.',
+            'summary' => 'Add VAT to a net price or find the VAT included in a gross price.',
+            'overview' => 'Calculate value-added tax from a net amount or remove VAT from a tax-inclusive amount. Enter the VAT rate that applies to the goods or services.',
+            'steps' => ['Enter the amount and VAT rate.', 'Choose whether VAT is included in the entered price.', 'Calculate the VAT portion and final or net amount.'],
+            'faqs' => [
+                ['question' => 'Which VAT rate should I use?', 'answer' => 'VAT rates and exemptions vary by country and product. Use the rate that applies to your transaction.'],
+                ['question' => 'What is the difference between adding and extracting VAT?', 'answer' => 'Adding VAT starts with a net amount. Extracting VAT separates the tax already included in a gross amount.'],
+            ],
+            'fields' => [
+                ['name' => 'amount', 'label' => 'Amount', 'type' => 'number', 'min' => 0, 'step' => 'any', 'default' => 100, 'required' => true],
+                ['name' => 'rate', 'label' => 'VAT rate (%)', 'type' => 'number', 'min' => 0, 'step' => 'any', 'default' => 20, 'required' => true],
+                ['name' => 'price_mode', 'label' => 'Price type', 'type' => 'select', 'default' => 'exclusive', 'options' => ['exclusive' => 'Price excludes VAT', 'inclusive' => 'Price includes VAT']],
+            ],
+        ],
+        'discount_calculator' => [
+            'name' => 'Discount Calculator', 'slug' => 'discount-calculator', 'icon' => '🏷️', 'featured' => true,
+            'seo_title' => 'Discount Calculator: Sale Price and Savings — fileTool',
+            'seo_description' => 'Calculate the sale price and money saved from a percentage discount. Enter an original price and discount rate for an instant result.',
+            'summary' => 'Calculate how much you save and the final price after a discount.',
+            'overview' => 'Find the discount amount and sale price from an original price and percentage discount. Add an optional sales tax rate to estimate a final total.',
+            'steps' => ['Enter the original price and discount percentage.', 'Optionally enter a tax rate to estimate tax on the discounted price.', 'Calculate your savings and final price.'],
+            'faqs' => [
+                ['question' => 'Is the discount subtracted before tax?', 'answer' => 'Yes. When a tax rate is entered, tax is calculated on the discounted sale price. Local tax rules can differ.'],
+                ['question' => 'Can I use a discount greater than 100%?', 'answer' => 'No. A discount is limited to 100% of the original price.'],
+            ],
+            'fields' => [
+                ['name' => 'price', 'label' => 'Original price', 'type' => 'number', 'min' => 0, 'step' => 'any', 'default' => 100, 'required' => true],
+                ['name' => 'discount', 'label' => 'Discount (%)', 'type' => 'number', 'min' => 0, 'max' => 100, 'step' => 'any', 'default' => 20, 'required' => true],
+                ['name' => 'tax_rate', 'label' => 'Optional tax rate (%)', 'type' => 'number', 'min' => 0, 'step' => 'any', 'default' => 0],
+            ],
+        ],
+        'emi_calculator' => [
+            'name' => 'EMI Calculator', 'slug' => 'emi-calculator', 'icon' => '🏦', 'featured' => true,
+            'seo_title' => 'EMI Calculator: Monthly Loan Payment Online — fileTool',
+            'seo_description' => 'Calculate your equated monthly installment (EMI), total repayment, and interest from a loan amount, annual interest rate, and loan term.',
+            'summary' => 'Estimate monthly loan EMI, total repayment, and total interest.',
+            'overview' => 'Estimate a fixed monthly installment for a reducing-balance loan using the principal, annual interest rate, and loan term. Actual lender fees and payment schedules may change the amount due.',
+            'steps' => ['Enter the loan amount.', 'Enter the annual interest rate and loan term in years.', 'Calculate the estimated monthly EMI and total interest.'],
+            'faqs' => [
+                ['question' => 'What does EMI mean?', 'answer' => 'EMI means equated monthly installment: a fixed monthly payment that includes principal and interest for the modeled loan.'],
+                ['question' => 'Does this include lender fees?', 'answer' => 'No. It estimates principal and interest only. Fees, insurance, variable rates, and lender rules can affect the actual payment.'],
+            ],
+            'fields' => [
+                ['name' => 'principal', 'label' => 'Loan amount', 'type' => 'number', 'min' => 0.01, 'step' => 'any', 'default' => 250000, 'required' => true],
+                ['name' => 'annual_rate', 'label' => 'Annual interest rate (%)', 'type' => 'number', 'min' => 0, 'step' => 'any', 'default' => 7.5, 'required' => true],
+                ['name' => 'years', 'label' => 'Loan term (years)', 'type' => 'number', 'min' => 0.01, 'step' => 'any', 'default' => 20, 'required' => true],
+            ],
+        ],
+        'loan_calculator' => [
+            'name' => 'Loan Calculator', 'slug' => 'loan-calculator', 'icon' => '💳', 'featured' => false,
+            'seo_title' => 'Loan Calculator: Payment and Repayment Estimate — fileTool',
+            'seo_description' => 'Estimate monthly loan payments, total repayment, and interest from your loan amount, annual rate, and repayment term with this free calculator.',
+            'summary' => 'Estimate loan payments, total interest, and total repayment over time.',
+            'overview' => 'Model a fixed-rate loan with regular monthly payments. Review the estimated monthly payment, overall repayment, and interest paid over the selected term.',
+            'steps' => ['Enter the amount borrowed.', 'Enter the annual interest rate and repayment term.', 'Calculate the estimated monthly payment and total repayment.'],
+            'faqs' => [
+                ['question' => 'How is the monthly payment estimated?', 'answer' => 'The calculator applies a standard fixed-rate amortizing loan formula with monthly payments.'],
+                ['question' => 'Is this a loan offer?', 'answer' => 'No. It is an estimate for planning. Check the lender’s disclosure for fees, compounding, rate changes, and exact repayment terms.'],
+            ],
+            'fields' => [
+                ['name' => 'principal', 'label' => 'Loan amount', 'type' => 'number', 'min' => 0.01, 'step' => 'any', 'default' => 25000, 'required' => true],
+                ['name' => 'annual_rate', 'label' => 'Annual interest rate (%)', 'type' => 'number', 'min' => 0, 'step' => 'any', 'default' => 8, 'required' => true],
+                ['name' => 'years', 'label' => 'Repayment term (years)', 'type' => 'number', 'min' => 0.01, 'step' => 'any', 'default' => 5, 'required' => true],
+            ],
+        ],
+        'compound_interest_calculator' => [
+            'name' => 'Compound Interest Calculator', 'slug' => 'compound-interest-calculator', 'icon' => '📈', 'featured' => true,
+            'seo_title' => 'Compound Interest Calculator with Contributions — fileTool',
+            'seo_description' => 'Calculate compound interest and future value from an initial deposit, annual rate, time period, compounding frequency, and optional regular contribution.',
+            'summary' => 'Project compound growth with an optional regular contribution.',
+            'overview' => 'Estimate how an initial amount may grow when interest is compounded periodically. Add an optional monthly contribution to model recurring deposits; actual investment returns are not guaranteed.',
+            'steps' => ['Enter the starting amount, annual rate, and number of years.', 'Choose how often interest compounds.', 'Optionally add a monthly contribution, then calculate the projected balance.'],
+            'faqs' => [
+                ['question' => 'What is compound interest?', 'answer' => 'Compound interest is calculated on the initial balance and on interest previously added to that balance.'],
+                ['question' => 'Are the results guaranteed?', 'answer' => 'No. This is a mathematical estimate using a fixed rate. Actual rates, fees, taxes, and contribution timing can change results.'],
+            ],
+            'fields' => [
+                ['name' => 'principal', 'label' => 'Initial amount', 'type' => 'number', 'min' => 0, 'step' => 'any', 'default' => 10000, 'required' => true],
+                ['name' => 'annual_rate', 'label' => 'Annual interest rate (%)', 'type' => 'number', 'min' => 0, 'step' => 'any', 'default' => 5, 'required' => true],
+                ['name' => 'years', 'label' => 'Time period (years)', 'type' => 'number', 'min' => 0, 'step' => 'any', 'default' => 10, 'required' => true],
+                ['name' => 'frequency', 'label' => 'Compounding frequency', 'type' => 'select', 'default' => '12', 'options' => ['1' => 'Annually', '2' => 'Semi-annually', '4' => 'Quarterly', '12' => 'Monthly', '365' => 'Daily']],
+                ['name' => 'monthly_contribution', 'label' => 'Monthly contribution (optional)', 'type' => 'number', 'min' => 0, 'step' => 'any', 'default' => 0],
+            ],
+        ],
+        'simple_interest_calculator' => [
+            'name' => 'Simple Interest Calculator', 'slug' => 'simple-interest-calculator', 'icon' => '🪙', 'featured' => false,
+            'seo_title' => 'Simple Interest Calculator: Interest and Total — fileTool',
+            'seo_description' => 'Calculate simple interest and total value from principal, annual interest rate, and time. See the interest earned or owed with a clear formula.',
+            'summary' => 'Calculate interest that is based only on the original principal.',
+            'overview' => 'Estimate simple interest using principal × annual rate × time. Unlike compound interest, this method does not add previously accrued interest to the principal.',
+            'steps' => ['Enter the principal amount.', 'Enter the annual interest rate and time period in years.', 'Calculate the simple interest and total amount.'],
+            'faqs' => [
+                ['question' => 'What is the simple interest formula?', 'answer' => 'Simple interest is principal multiplied by annual rate and time in years. The rate is converted from a percentage to a decimal.'],
+                ['question' => 'Does simple interest compound?', 'answer' => 'No. Simple interest is calculated on the original principal for the full period.'],
+            ],
+            'fields' => [
+                ['name' => 'principal', 'label' => 'Principal amount', 'type' => 'number', 'min' => 0, 'step' => 'any', 'default' => 10000, 'required' => true],
+                ['name' => 'annual_rate', 'label' => 'Annual interest rate (%)', 'type' => 'number', 'min' => 0, 'step' => 'any', 'default' => 5, 'required' => true],
+                ['name' => 'years', 'label' => 'Time period (years)', 'type' => 'number', 'min' => 0, 'step' => 'any', 'default' => 3, 'required' => true],
+            ],
+        ],
+    ],
+];

@@ -1,6 +1,7 @@
 const button = document.getElementById('site-menu-button');
 const navigation = document.getElementById('site-navigation');
 const mobile = window.matchMedia('(max-width: 680px)');
+const hoverInput = window.matchMedia('(hover: hover) and (pointer: fine)');
 
 navigation.querySelectorAll('.site-nav-menu').forEach(menu => {
     menu.addEventListener('toggle', () => {
@@ -10,6 +11,27 @@ navigation.querySelectorAll('.site-nav-menu').forEach(menu => {
             });
         }
     });
+
+    if (hoverInput.matches) {
+        menu.addEventListener('pointerenter', () => {
+            if (!menu.open) {
+                menu.dataset.hoverOpened = 'true';
+                menu.open = true;
+            }
+        });
+        menu.addEventListener('pointerleave', () => {
+            if (menu.dataset.hoverOpened === 'true') {
+                delete menu.dataset.hoverOpened;
+                if (!menu.contains(document.activeElement)) menu.open = false;
+            }
+        });
+        menu.addEventListener('focusout', event => {
+            if (menu.dataset.hoverOpened === 'true' && !menu.matches(':hover') && !menu.contains(event.relatedTarget)) {
+                delete menu.dataset.hoverOpened;
+                menu.open = false;
+            }
+        });
+    }
 });
 
 function setMenu(open) {

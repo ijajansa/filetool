@@ -1,6 +1,5 @@
 .code-tool-page {
-    width: min(100% - 32px, 1600px);
-    max-width: 1600px;
+    max-width: none;
 }
 
 .code-workspace {
@@ -56,7 +55,6 @@
 .code-tool-status[data-state="success"] { color: #14734a; font-weight: 700; }
 
 @media (max-width: 760px) {
-    .code-tool-page { width: min(100% - 20px, 1600px); }
     .code-editor-grid { grid-template-columns: 1fr; }
     .code-editor-panel textarea { min-height: 260px; }
 }

@@ -3,6 +3,7 @@
 @php($imageMenuCategories = $menuCategories->whereIn('slug', array_keys(config('image_catalog.categories', []))))
 @php($pdfMenuCategories = $menuCategories->filter(fn ($category) => str_ends_with($category->slug, '-pdf') || $category->slug === 'document-converter'))
 @php($formatterMenuCategories = $menuCategories->where('slug', 'code-formatter-minifier'))
+@php($calculatorMenuCategories = $menuCategories->where('slug', 'calculator-converter-tools'))
 <!DOCTYPE html>
 <html lang="{{ $website['language'] }}">
 <head>
@@ -52,6 +53,7 @@
                     ['label' => 'Image', 'categories' => $imageMenuCategories],
                     ['label' => 'PDF', 'categories' => $pdfMenuCategories],
                     ['label' => 'Formatters', 'categories' => $formatterMenuCategories],
+                    ['label' => 'Calculators', 'categories' => $calculatorMenuCategories],
                 ] as $toolMenu)
                     @if($toolMenu['categories']->isNotEmpty())
                         <details class="site-nav-menu">
@@ -72,6 +74,7 @@
                     @endif
                 @endforeach
                 @foreach(\App\Services\WebsiteSettings::navigation($website, 'header') as $link)
+                    @continue(in_array(strtolower($link['label']), ['popular tools', 'categories'], true) || in_array(parse_url($link['url'], PHP_URL_FRAGMENT), ['featured', 'categories'], true))
                     @continue(in_array(rtrim($link['url'], '/'), [route('tools.index', absolute: false), route('tools.index'), route('website.about', absolute: false), route('website.about')], true))
                     <a href="{{ $link['url'] }}">{{ $link['label'] }}</a>
                 @endforeach
@@ -93,27 +96,45 @@
 
     <footer class="site-footer">
         <div class="container footer-inner">
-            <a href="{{ route('home') }}" aria-label="{{ $website['name'] }} home"><x-brand :website="$website" /></a>
-            <div class="footer-links">
-                <nav aria-label="Footer navigation">
-                    @foreach(\App\Services\WebsiteSettings::navigation($website, 'footer') as $link)
-                        @continue(in_array(rtrim($link['url'], '/'), [route('website.about', absolute: false), route('website.about')], true))
-                        <a href="{{ $link['url'] }}">{{ $link['label'] }}</a>
-                    @endforeach
-                    <a href="{{ route('website.about') }}" @if(request()->routeIs('website.about')) aria-current="page" @endif>About Us</a>
-                    <a href="{{ route('website.contact') }}">Contact Us</a>
-                    @if($website['privacy_published'])<a href="{{ route('website.privacy') }}">{{ $website['privacy_title'] }}</a>@endif
-                    @if($website['terms_published'])<a href="{{ route('website.terms') }}">{{ $website['terms_title'] }}</a>@endif
-                </nav>
-                @if($website['social_links'])
-                    <nav aria-label="Social links">
-                        @foreach($website['social_links'] as $network => $link)
-                            <a href="{{ $link }}" rel="noopener noreferrer">{{ config('website.social_networks.'.$network) }}</a>
-                        @endforeach
+            <div class="footer-main">
+                @if($menuCategories->isNotEmpty())
+                    <nav class="footer-category-navigation" aria-label="Tools by category">
+                        <h2>Browse tools by category</h2>
+                        <div class="footer-category-grid">
+                            @foreach($menuCategories as $menuCategory)
+                                <section class="footer-category-group" aria-labelledby="footer-category-{{ $menuCategory->id }}">
+                                    <h3 id="footer-category-{{ $menuCategory->id }}"><a href="{{ route('category.show', ['slug' => $menuCategory->slug]) }}">{{ $menuCategory->name }}</a></h3>
+                                    <ul>
+                                        @foreach($menuCategory->tools as $menuTool)
+                                            <li><a href="{{ route('tool.show', ['slug' => $menuTool->slug]) }}">{{ $menuTool->name }}</a></li>
+                                        @endforeach
+                                    </ul>
+                                </section>
+                            @endforeach
+                        </div>
                     </nav>
                 @endif
-                @if($website['footer_text'])<p>{{ $website['footer_text'] }}</p>@endif
-                <p>© {{ date('Y') }} {{ $website['name'] }}</p>
+                <div class="footer-links">
+                    <nav aria-label="Footer navigation">
+                        @foreach(\App\Services\WebsiteSettings::navigation($website, 'footer') as $link)
+                            @continue(in_array(rtrim($link['url'], '/'), [route('website.about', absolute: false), route('website.about')], true))
+                            <a href="{{ $link['url'] }}">{{ $link['label'] }}</a>
+                        @endforeach
+                        <a href="{{ route('website.about') }}" @if(request()->routeIs('website.about')) aria-current="page" @endif>About Us</a>
+                        <a href="{{ route('website.contact') }}">Contact Us</a>
+                        @if($website['privacy_published'])<a href="{{ route('website.privacy') }}">{{ $website['privacy_title'] }}</a>@endif
+                        @if($website['terms_published'])<a href="{{ route('website.terms') }}">{{ $website['terms_title'] }}</a>@endif
+                    </nav>
+                    @if($website['social_links'])
+                        <nav aria-label="Social links">
+                            @foreach($website['social_links'] as $network => $link)
+                                <a href="{{ $link }}" rel="noopener noreferrer">{{ config('website.social_networks.'.$network) }}</a>
+                            @endforeach
+                        </nav>
+                    @endif
+                    @if($website['footer_text'])<p>{{ $website['footer_text'] }}</p>@endif
+                    <p>© {{ date('Y') }} {{ $website['name'] }}</p>
+                </div>
             </div>
         </div>
     </footer>

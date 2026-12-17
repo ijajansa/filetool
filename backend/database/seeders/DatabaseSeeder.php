@@ -26,6 +26,7 @@ class DatabaseSeeder extends Seeder
             FileKaroCatalogSeeder::class,
             ImageCatalogSeeder::class,
             CodeToolsSeeder::class,
+            CalculatorToolsSeeder::class,
         ]);
     }
 }
