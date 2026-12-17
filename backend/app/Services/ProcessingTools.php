@@ -7,11 +7,11 @@ use Symfony\Component\HttpFoundation\File\UploadedFile;
 
 class ProcessingTools
 {
-    public const OPERATIONS = [...PdfTools::OPERATIONS, ...ImageTools::OPERATIONS];
+    public const OPERATIONS = [...PdfTools::OPERATIONS, ...ImageTools::OPERATIONS, ...CodeTools::OPERATIONS];
 
     public static function family(string $task): string
     {
-        return isset(ImageTools::OPERATIONS[$task]) ? 'image' : 'pdf';
+        return isset(ImageTools::OPERATIONS[$task]) ? 'image' : (isset(CodeTools::OPERATIONS[$task]) ? 'code' : 'pdf');
     }
 
     public static function extensions(string $task): string

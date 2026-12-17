@@ -43,6 +43,20 @@ class PythonService
             ->post('/internal/workers'));
     }
 
+    /**
+     * @return array{success: bool, output: string, valid?: bool}
+     */
+    public function formatCode(string $endpoint, string $content): array
+    {
+        $result = $this->send(fn () => $this->client()->timeout(15)->post('/api/code-tools/'.$endpoint, [
+            'content' => $content,
+        ]))->json();
+
+        abort_unless(is_array($result) && is_string($result['output'] ?? null), 502, 'Invalid response from the code processing service.');
+
+        return $result;
+    }
+
     public function cleanup(): int
     {
         $hours = SystemControls::current()['retention_hours'];

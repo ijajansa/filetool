@@ -14,6 +14,7 @@ use App\Http\Controllers\Admin\SystemControlController;
 use App\Http\Controllers\Admin\ToolController;
 use App\Http\Controllers\Admin\WebsiteSettingsController;
 use App\Http\Controllers\CampaignController;
+use App\Http\Controllers\CodeToolsController;
 use App\Http\Controllers\CustomerAccountController;
 use App\Http\Controllers\CustomerSessionController;
 use App\Http\Controllers\PdfController;
@@ -49,6 +50,8 @@ Route::get('/website-assets/{asset}', [PublicController::class, 'brandingAsset']
     ->where('asset', WebsiteSettings::ASSET_PATTERN)->name('website.asset');
 
 Route::get('/sitemap.xml', [PublicController::class, 'sitemap'])->name('sitemap');
+Route::post('/tool/{slug}/format', [CodeToolsController::class, 'process'])
+    ->middleware('throttle:30,1')->name('code-tools.process');
 Route::get('/affiliate/{campaign}', [CampaignController::class, 'affiliate'])->whereNumber('campaign')->middleware('throttle:60,1')->name('affiliate.click');
 Route::get('/sponsor/{campaign}', [CampaignController::class, 'affiliate'])->whereNumber('campaign')->middleware('throttle:60,1')->name('sponsor.click');
 Route::post('/analytics/placement/{campaign}', [CampaignController::class, 'impression'])->whereNumber('campaign')

@@ -25,6 +25,7 @@ class DatabaseSeeder extends Seeder
             RolePermissionSeeder::class,
             FileKaroCatalogSeeder::class,
             ImageCatalogSeeder::class,
+            CodeToolsSeeder::class,
         ]);
     }
 }

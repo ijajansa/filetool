@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Models\Tool;
 use App\Services\CatalogSeo;
+use App\Services\CodeTools;
 use App\Services\ProcessingTools;
 use App\Services\SystemControls;
 use App\Services\WebsiteSettings;
@@ -101,6 +102,27 @@ class PublicController extends Controller
             return redirect()->route('tool.show', ['slug' => $replacement->slug], 301);
         }
 
+        if (isset(CodeTools::OPERATIONS[$tool->python_task])) {
+            $seo = CatalogSeo::tool($tool, $tool->category);
+            $guide = $seo['guide'];
+            $description = $seo['intro'];
+            $relatedTasks = $guide['related'] ?? [];
+            $relatedTools = $relatedTasks === [] ? collect() : Tool::publicCatalog()
+                ->whereRelation('category', 'is_active', true)
+                ->whereIn('python_task', $relatedTasks)
+                ->with('category')
+                ->orderBy('sort_order')
+                ->orderBy('id')
+                ->get()
+                ->unique('python_task')
+                ->sortBy(fn (Tool $related): int => array_search($related->python_task, $relatedTasks, true));
+            $campaigns = $tool->is_private ? collect() : $this->campaigns('tool');
+
+            return view('public.code-tools.show', compact(
+                'tool', 'seo', 'guide', 'description', 'relatedTools', 'campaigns', 'unavailable', 'requiresSignIn',
+            ));
+        }
+
         $seo = CatalogSeo::tool($tool, $tool->category);
         $family = ProcessingTools::family($tool->python_task ?? '');
         $guide = $seo['guide'];
@@ -143,7 +165,7 @@ class PublicController extends Controller
             ->paginate(12)
             ->withQueryString();
 
-        $seo = CatalogSeo::page('Search Document and Image Tools', 'Find the right document or image tool on '.WebsiteSettings::current()['name'].'.');
+        $seo = CatalogSeo::page('Search Document, Image and Code Tools', 'Find the right document, image, formatter, or minifier tool on '.WebsiteSettings::current()['name'].'.');
 
         return view('public.search', compact('tools', 'search', 'seo'));
     }

@@ -7,7 +7,7 @@
     <header class="admin-page-heading">
         <div>
             <h1>Tools</h1>
-            <p>Manage PDF and image tools in the public catalog.</p>
+            <p>Manage document, PDF, image, and code tools in the public catalog.</p>
         </div>
         @can('tools.create')
             <a class="button button-primary" href="{{ route('admin.tools.create') }}"><span aria-hidden="true">+</span> Add tool</a>

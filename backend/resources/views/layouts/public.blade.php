@@ -1,4 +1,8 @@
 @php($website ??= \App\Services\WebsiteSettings::current())
+@php($menuCategories = \App\Models\Category::query()->where('is_active', true)->whereHas('tools', fn ($query) => $query->publicCatalog()->where('is_active', true))->with(['tools' => fn ($query) => $query->publicCatalog()->where('is_active', true)->orderBy('sort_order')->orderBy('name')])->orderBy('sort_order')->orderBy('name')->get())
+@php($imageMenuCategories = $menuCategories->whereIn('slug', array_keys(config('image_catalog.categories', []))))
+@php($pdfMenuCategories = $menuCategories->filter(fn ($category) => str_ends_with($category->slug, '-pdf') || $category->slug === 'document-converter'))
+@php($formatterMenuCategories = $menuCategories->where('slug', 'code-formatter-minifier'))
 <!DOCTYPE html>
 <html lang="{{ $website['language'] }}">
 <head>
@@ -44,6 +48,29 @@
             </button>
             <nav class="site-nav" id="site-navigation" aria-label="Main navigation">
                 <a href="{{ route('tools.index') }}" @if(request()->routeIs('tools.index')) aria-current="page" @endif>All Tools</a>
+                @foreach([
+                    ['label' => 'Image', 'categories' => $imageMenuCategories],
+                    ['label' => 'PDF', 'categories' => $pdfMenuCategories],
+                    ['label' => 'Formatters', 'categories' => $formatterMenuCategories],
+                ] as $toolMenu)
+                    @if($toolMenu['categories']->isNotEmpty())
+                        <details class="site-nav-menu">
+                            <summary>{{ $toolMenu['label'] }}<span class="site-nav-chevron" aria-hidden="true"></span></summary>
+                            <div class="site-nav-dropdown">
+                                @foreach($toolMenu['categories'] as $menuCategory)
+                                    <section class="site-nav-group" aria-label="{{ $menuCategory->name }} tools">
+                                        <a class="site-nav-group-title" href="{{ route('category.show', ['slug' => $menuCategory->slug]) }}">{{ $menuCategory->name }}</a>
+                                        @foreach($menuCategory->tools as $menuTool)
+                                            @if($toolMenu['label'] !== 'PDF' || $menuCategory->slug !== 'document-converter' || str_contains(strtolower($menuTool->name), 'pdf'))
+                                                <a class="site-nav-tool" href="{{ route('tool.show', ['slug' => $menuTool->slug]) }}">{{ $menuTool->name }}</a>
+                                            @endif
+                                        @endforeach
+                                    </section>
+                                @endforeach
+                            </div>
+                        </details>
+                    @endif
+                @endforeach
                 @foreach(\App\Services\WebsiteSettings::navigation($website, 'header') as $link)
                     @continue(in_array(rtrim($link['url'], '/'), [route('tools.index', absolute: false), route('tools.index'), route('website.about', absolute: false), route('website.about')], true))
                     <a href="{{ $link['url'] }}">{{ $link['label'] }}</a>
