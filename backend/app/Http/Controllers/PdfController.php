@@ -186,6 +186,10 @@ class PdfController extends Controller
         } elseif ($family === 'pdf' && $contentType === match (pathinfo($operation['filename'], PATHINFO_EXTENSION)) {
             'zip' => 'application/zip',
             'docx' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+            'xlsx' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            'pptx' => 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+            'html' => 'text/html',
+            'csv' => 'text/csv',
             default => 'application/pdf',
         }) {
             $filename = $operation['filename'];

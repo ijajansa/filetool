@@ -25,6 +25,7 @@ class UploadSecurity
                 || str_starts_with($header, "II\x2B\x00") || str_starts_with($header, "MM\x00\x2B"),
             'doc' => str_starts_with($header, "\xD0\xCF\x11\xE0\xA1\xB1\x1A\xE1"),
             'docx' => str_starts_with($header, "PK\x03\x04") && $this->isWordPackage($path),
+            'xlsx' => str_starts_with($header, "PK\x03\x04") && $this->isExcelPackage($path),
             default => false,
         };
 
@@ -57,6 +58,21 @@ class UploadSecurity
         try {
             return $archive->locateName('[Content_Types].xml') !== false
                 && $archive->locateName('word/document.xml') !== false;
+        } finally {
+            $archive->close();
+        }
+    }
+
+    private function isExcelPackage(string $path): bool
+    {
+        $archive = new ZipArchive;
+        if ($archive->open($path, ZipArchive::RDONLY) !== true) {
+            return false;
+        }
+
+        try {
+            return $archive->locateName('[Content_Types].xml') !== false
+                && $archive->locateName('xl/workbook.xml') !== false;
         } finally {
             $archive->close();
         }

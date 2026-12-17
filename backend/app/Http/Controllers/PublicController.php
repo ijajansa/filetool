@@ -143,7 +143,7 @@ class PublicController extends Controller
             ->paginate(12)
             ->withQueryString();
 
-        $seo = CatalogSeo::page('Search PDF and Image Tools', 'Find the right PDF or image tool on '.WebsiteSettings::current()['name'].'.');
+        $seo = CatalogSeo::page('Search Document and Image Tools', 'Find the right document or image tool on '.WebsiteSettings::current()['name'].'.');
 
         return view('public.search', compact('tools', 'search', 'seo'));
     }

@@ -157,7 +157,7 @@
         @if($relatedTools->isNotEmpty())
             <section class="catalog-section" aria-labelledby="related-tools-heading">
                 <div class="section-heading">
-                    <h2 id="related-tools-heading">Related {{ $family === 'image' ? 'image' : 'PDF' }} tools</h2>
+                    <h2 id="related-tools-heading">Related {{ $tool->category->slug === 'document-converter' ? 'document' : ($family === 'image' ? 'image' : 'PDF') }} tools</h2>
                 </div>
                 <ul class="tool-grid catalog-list" role="list">
                     @foreach($relatedTools as $relatedTool)

@@ -21,7 +21,8 @@ from app.tasks import (
     delete_pdf_pages_task,
     extract_pdf_pages_task,
     pdf_to_word_task,
-    word_to_pdf_task
+    word_to_pdf_task,
+    document_conversion_task,
 )
 
 router = APIRouter(
@@ -31,6 +32,52 @@ router = APIRouter(
 
 UPLOAD_DIR = Path("storage/uploads")
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+
+DOCUMENT_CONVERSIONS = {
+    "excel-to-pdf": {"extensions": {".xlsx", ".xls"}, "output": ".pdf"},
+    "powerpoint-to-pdf": {"extensions": {".pptx", ".ppt"}, "output": ".pdf"},
+    "pdf-to-excel": {"extensions": {".pdf"}, "output": ".xlsx"},
+    "pdf-to-powerpoint": {"extensions": {".pdf"}, "output": ".pptx"},
+    "html-to-pdf": {"extensions": {".html", ".htm"}, "output": ".pdf"},
+    "pdf-to-html": {"extensions": {".pdf"}, "output": ".html"},
+    "text-to-pdf": {"extensions": {".txt"}, "output": ".pdf"},
+    "csv-to-excel": {"extensions": {".csv"}, "output": ".xlsx"},
+    "excel-to-csv": {"extensions": {".xlsx", ".xls"}, "output": ".csv"},
+    "json-to-excel": {"extensions": {".json"}, "output": ".xlsx"},
+}
+
+
+@router.post("/document/{operation}")
+async def submit_document_conversion(operation: str, file: UploadFile = File(...)):
+    configuration = DOCUMENT_CONVERSIONS.get(operation)
+    if configuration is None:
+        raise HTTPException(status_code=404, detail="Document conversion not found")
+    extension = Path(file.filename or "").suffix.lower()
+    if extension not in configuration["extensions"]:
+        raise HTTPException(status_code=422, detail="This file type is not supported for this conversion")
+
+    source = UPLOAD_DIR / f"{uuid.uuid4()}{extension}"
+    size = 0
+    try:
+        with source.open("wb") as destination:
+            while chunk := await file.read(1024 * 1024):
+                size += len(chunk)
+                if size > 50 * 1024 * 1024:
+                    raise HTTPException(status_code=413, detail="The uploaded file is too large")
+                destination.write(chunk)
+        if size == 0:
+            raise HTTPException(status_code=422, detail="The uploaded file is empty")
+        output = Path("storage/processed") / f"{uuid.uuid4()}{configuration['output']}"
+        task = enqueue(document_conversion_task, str(source.resolve()), operation.replace("-", "_"), str(output.resolve()))
+        return {"success": True, "message": "Document conversion job submitted successfully", "job_id": task.id, "status": "PENDING"}
+    except HTTPException:
+        source.unlink(missing_ok=True)
+        raise
+    except Exception as error:
+        source.unlink(missing_ok=True)
+        raise HTTPException(status_code=500, detail="Unable to submit document conversion job") from error
+    finally:
+        await file.close()
 
 
 @router.post("/merge")
@@ -155,8 +202,16 @@ def download_merged_pdf(job_id: str):
             detail="Use the ZIP download endpoint for jobs with multiple files"
         )
 
-    if file_path is None or file_path.suffix.lower() != ".pdf":
-        raise HTTPException(status_code=404, detail="Processed PDF not found")
+    content_types = {
+        ".pdf": "application/pdf",
+        ".xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        ".pptx": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+        ".html": "text/html",
+        ".csv": "text/csv",
+    }
+    content_type = content_types.get(file_path.suffix.lower()) if file_path else None
+    if file_path is None or content_type is None:
+        raise HTTPException(status_code=404, detail="Processed document not found")
 
     if not file_path.is_relative_to(PROCESSED_DIR):
         raise HTTPException(
@@ -172,8 +227,8 @@ def download_merged_pdf(job_id: str):
 
     return FileResponse(
         path=file_path,
-        media_type="application/pdf",
-        filename="filetool-merged.pdf"
+        media_type=content_type,
+        filename="filetool-merged.pdf" if file_path.suffix.lower() == ".pdf" else f"filetool-converted{file_path.suffix.lower()}"
     )
 
 @router.post("/split")

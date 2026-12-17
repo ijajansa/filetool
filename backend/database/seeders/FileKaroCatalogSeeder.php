@@ -71,6 +71,27 @@ class FileKaroCatalogSeeder extends Seeder
                         ['name' => 'Add Watermark', 'slug' => 'add-watermark', 'description' => 'Add a text watermark to PDF pages.', 'icon' => '💧', 'task' => 'add_watermark', 'featured' => false],
                     ],
                 ],
+                [
+                    'name' => 'Document Converter',
+                    'slug' => 'document-converter',
+                    'description' => 'Convert Excel, PowerPoint, PDF, HTML, text, CSV and JSON files online.',
+                    'seo_title' => 'Free Online Document Converter — fileTool',
+                    'seo_description' => 'Convert Excel, PowerPoint, PDF, HTML, text, CSV and JSON files online with fileTool. Fast document conversions with downloadable results.',
+                    'icon' => '📂',
+                    'sort_order' => 6,
+                    'tools' => [
+                        ['name' => 'Excel to PDF', 'slug' => 'excel-to-pdf', 'description' => 'Convert Excel spreadsheets to PDF while keeping their printable layout.', 'seo_title' => 'Excel to PDF Converter Online — fileTool', 'seo_description' => 'Convert Excel XLSX and XLS spreadsheets to PDF online. Turn worksheets into easy to share, print ready PDF documents.', 'icon' => '📊', 'task' => 'excel_to_pdf'],
+                        ['name' => 'PowerPoint to PDF', 'slug' => 'powerpoint-to-pdf', 'description' => 'Convert PowerPoint presentations into shareable PDF files.', 'seo_title' => 'PowerPoint to PDF Converter Online — fileTool', 'seo_description' => 'Convert PowerPoint PPTX and PPT presentations to PDF online. Share slides in a format that is easy to view and print.', 'icon' => '📽️', 'task' => 'powerpoint_to_pdf'],
+                        ['name' => 'PDF to Excel', 'slug' => 'pdf-to-excel', 'description' => 'Extract selectable PDF text into spreadsheet rows.', 'seo_title' => 'PDF to Excel Converter Online — fileTool', 'seo_description' => 'Convert PDF text into an Excel spreadsheet online. Extract selectable text into rows organized by page for easier review.', 'icon' => '📑', 'task' => 'pdf_to_excel'],
+                        ['name' => 'PDF to PowerPoint', 'slug' => 'pdf-to-powerpoint', 'description' => 'Convert PDF pages into a PowerPoint presentation.', 'seo_title' => 'PDF to PowerPoint Converter Online — fileTool', 'seo_description' => 'Convert PDF files to PowerPoint PPTX online. Turn PDF pages into presentation slides that you can open and share.', 'icon' => '🖥️', 'task' => 'pdf_to_powerpoint'],
+                        ['name' => 'HTML to PDF', 'slug' => 'html-to-pdf', 'description' => 'Convert HTML files and basic page formatting into printable PDF documents.', 'seo_title' => 'HTML to PDF Converter Online — fileTool', 'seo_description' => 'Convert HTML files to PDF online. Create a printable, shareable PDF while scripts and external page resources are excluded.', 'icon' => '🌐', 'task' => 'html_to_pdf'],
+                        ['name' => 'PDF to HTML', 'slug' => 'pdf-to-html', 'description' => 'Extract PDF text into a simple HTML document.', 'seo_title' => 'PDF to HTML Converter Online — fileTool', 'seo_description' => 'Convert PDF pages to HTML online and extract selectable text into a simple webpage you can edit or reuse.', 'icon' => '🧾', 'task' => 'pdf_to_html'],
+                        ['name' => 'Text to PDF', 'slug' => 'text-to-pdf', 'description' => 'Turn a plain text file into a clean PDF document.', 'seo_title' => 'Text to PDF Converter Online — fileTool', 'seo_description' => 'Convert TXT files to PDF online. Turn plain text into a clean, printable document that is easy to share.', 'icon' => '📝', 'task' => 'text_to_pdf'],
+                        ['name' => 'CSV to Excel', 'slug' => 'csv-to-excel', 'description' => 'Convert comma separated CSV data into an Excel workbook.', 'seo_title' => 'CSV to Excel Converter Online — fileTool', 'seo_description' => 'Convert CSV files to Excel XLSX online. Open comma separated data as a spreadsheet workbook for sorting and analysis.', 'icon' => '📈', 'task' => 'csv_to_excel'],
+                        ['name' => 'Excel to CSV', 'slug' => 'excel-to-csv', 'description' => 'Export an Excel workbook sheet as a CSV file.', 'seo_title' => 'Excel to CSV Converter Online — fileTool', 'seo_description' => 'Convert Excel XLSX and XLS workbooks to CSV online. Export spreadsheet data in a simple format used by many apps.', 'icon' => '📉', 'task' => 'excel_to_csv'],
+                        ['name' => 'JSON to Excel', 'slug' => 'json-to-excel', 'description' => 'Convert JSON records into an Excel spreadsheet.', 'seo_title' => 'JSON to Excel Converter Online — fileTool', 'seo_description' => 'Convert JSON files to Excel XLSX online. Arrange JSON records into spreadsheet columns for browsing and analysis.', 'icon' => '🧩', 'task' => 'json_to_excel'],
+                    ],
+                ],
             ];
 
             foreach ($catalog as $categoryData) {
@@ -84,12 +105,14 @@ class FileKaroCatalogSeeder extends Seeder
                         'category_id' => $category->id,
                         'name' => $toolData['name'],
                         'description' => $toolData['description'],
+                        'seo_title' => $toolData['seo_title'] ?? ($toolData['name'].' Online — fileTool'),
+                        'seo_description' => $toolData['seo_description'] ?? $toolData['description'],
                         'icon' => $toolData['icon'],
                         'processing_type' => 'python',
                         'python_task' => $toolData['task'],
                         'sort_order' => $index + 1,
                         'is_active' => true,
-                        'is_featured' => $toolData['featured'],
+                        'is_featured' => $toolData['featured'] ?? false,
                     ]);
                 }
             }

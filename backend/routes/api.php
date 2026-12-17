@@ -14,7 +14,7 @@ foreach (PdfTools::OPERATIONS as $task => $operation) {
         ->defaults('task', $task)
         ->name('pdf.submit.'.$task);
 
-    $download = match ($task) {
+    $download = $operation['download'] ?? match ($task) {
         'merge_pdf' => 'download',
         'split_pdf' => 'download-split',
         default => 'result/'.$operation['endpoint'],

@@ -14,6 +14,7 @@ from app.pdf.to_images import pdf_to_images
 from app.pdf.unlock import unlock_pdf
 from app.pdf.watermark import add_watermark
 from app.pdf.word_to_pdf import convert_word_to_pdf
+from app.document.converter import convert_document
 
 
 def process_images_task(job_id: str, input_files: list[str], operation: str, options: dict):
@@ -107,6 +108,10 @@ def pdf_to_word_task(job_id: str, input_path: str, output_path: str):
 
 def word_to_pdf_task(job_id: str, input_path: str, output_path: str):
     return convert_word_to_pdf(input_path, output_path)
+
+
+def document_conversion_task(job_id: str, input_path: str, operation: str, output_path: str):
+    return convert_document(input_path, operation, output_path)
 
 
 def delete_pdf_pages_task(job_id: str, input_path: str, output_path: str, pages: list[int]):

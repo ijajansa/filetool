@@ -78,10 +78,10 @@ class CatalogSeo
     /** @param Collection<int, Tool> $tools */
     public static function directory(Collection $tools): array
     {
-        $heading = 'All PDF and image tools';
-        $intro = 'Browse online tools to merge, split, compress, and convert PDFs, or crop, resize, scan, and convert images.';
+        $heading = 'All document and image tools';
+        $intro = 'Browse online tools to convert documents, merge and edit PDFs, or crop, resize, scan, and convert images.';
         $url = self::url('tools.index');
-        $seo = self::page('All PDF and Image Tools Online', $intro, $url, [
+        $seo = self::page('All Document and Image Tools Online', $intro, $url, [
             self::homeBreadcrumb(),
             ['name' => $heading, 'url' => $url],
         ]);
@@ -122,7 +122,7 @@ class CatalogSeo
     {
         $brand = WebsiteSettings::current()['name'];
         $url = self::url('website.about');
-        $intro = "{$brand} brings everyday PDF and image tools into one place. Edit documents, prepare photos, and turn page scans into searchable PDFs.";
+        $intro = "{$brand} brings document, PDF, and image tools into one place. Convert common file formats, edit documents, prepare photos, and turn page scans into searchable PDFs.";
 
         return ['intro' => $intro] + self::page('About Us', $intro, $url, [
             self::homeBreadcrumb(),

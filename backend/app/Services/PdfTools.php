@@ -96,5 +96,15 @@ class PdfTools
             'download' => 'download-word-pdf',
             'filename' => 'filetool-word-converted.pdf',
         ],
+        'excel_to_pdf' => ['endpoint' => 'document/excel-to-pdf', 'download' => 'download', 'extensions' => 'xlsx,xls', 'filename' => 'filetool-excel.pdf'],
+        'powerpoint_to_pdf' => ['endpoint' => 'document/powerpoint-to-pdf', 'download' => 'download', 'extensions' => 'pptx,ppt', 'filename' => 'filetool-powerpoint.pdf'],
+        'pdf_to_excel' => ['endpoint' => 'document/pdf-to-excel', 'download' => 'download', 'filename' => 'filetool-pdf.xlsx'],
+        'pdf_to_powerpoint' => ['endpoint' => 'document/pdf-to-powerpoint', 'download' => 'download', 'filename' => 'filetool-pdf.pptx'],
+        'html_to_pdf' => ['endpoint' => 'document/html-to-pdf', 'download' => 'download', 'extensions' => 'html,htm', 'filename' => 'filetool-html.pdf'],
+        'pdf_to_html' => ['endpoint' => 'document/pdf-to-html', 'download' => 'download', 'filename' => 'filetool-pdf.html'],
+        'text_to_pdf' => ['endpoint' => 'document/text-to-pdf', 'download' => 'download', 'extensions' => 'txt', 'filename' => 'filetool-text.pdf'],
+        'csv_to_excel' => ['endpoint' => 'document/csv-to-excel', 'download' => 'download', 'extensions' => 'csv', 'filename' => 'filetool-csv.xlsx'],
+        'excel_to_csv' => ['endpoint' => 'document/excel-to-csv', 'download' => 'download', 'extensions' => 'xlsx,xls', 'filename' => 'filetool-excel.csv'],
+        'json_to_excel' => ['endpoint' => 'document/json-to-excel', 'download' => 'download', 'extensions' => 'json', 'filename' => 'filetool-json.xlsx'],
     ];
 }
