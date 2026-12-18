@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Tool;
 use App\Services\AccessAdministration;
 use App\Services\CodeTools;
+use App\Services\DeveloperGenerators;
 use App\Services\PhpCodeFormatter;
 use App\Services\PythonService;
 use App\Services\SystemControls;
@@ -14,7 +15,7 @@ use Illuminate\Support\Facades\RateLimiter;
 
 class CodeToolsController extends Controller
 {
-    public function process(Request $request, string $slug, PythonService $python, PhpCodeFormatter $phpFormatter): JsonResponse
+    public function process(Request $request, string $slug, PythonService $python, PhpCodeFormatter $phpFormatter, DeveloperGenerators $generators): JsonResponse
     {
         AccessAdministration::assertAddressAllowed($request);
         $tool = Tool::where('slug', $slug)->where('is_active', true)->with('category')->firstOrFail();
@@ -24,8 +25,9 @@ class CodeToolsController extends Controller
         abort_if($tool->maintenance_mode, 503, 'This tool is temporarily under maintenance.');
         SystemControls::requireSubmission(SystemControls::current(), $task, $request->user(), false);
 
+        $contentLimit = in_array($task, ['image_to_base64', 'base64_to_image'], true) ? 10000000 : 500000;
         $validated = $request->validate([
-            'content' => ['required', 'string', 'max:500000'],
+            'content' => ['required', 'string', 'max:'.$contentLimit],
         ]);
 
         $client = $request->user()
@@ -37,9 +39,11 @@ class CodeToolsController extends Controller
         ]);
 
         $operation = CodeTools::OPERATIONS[$task];
-        $result = $task === 'php_formatter'
+        $result = isset(config('developer_catalog.tools')[$task])
+            ? ['success' => true, 'output' => $generators->generate($task, $validated['content'])]
+            : ($task === 'php_formatter'
             ? ['success' => true, 'output' => $phpFormatter->format($validated['content'])]
-            : $python->formatCode($operation['endpoint'], $validated['content']);
+            : $python->formatCode($operation['endpoint'], $validated['content']));
 
         return response()->json($result)->withHeaders([
             'Cache-Control' => 'no-store',

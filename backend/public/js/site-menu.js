@@ -1,5 +1,6 @@
 const button = document.getElementById('site-menu-button');
 const navigation = document.getElementById('site-navigation');
+const header = button.closest('.site-header');
 const mobile = window.matchMedia('(max-width: 680px)');
 const hoverInput = window.matchMedia('(hover: hover) and (pointer: fine)');
 
@@ -47,6 +48,10 @@ function updateLayout() {
     }
 }
 
+function updateHeaderScrollState() {
+    header.classList.toggle('is-scrolled', !mobile.matches && window.scrollY > 12);
+}
+
 button.addEventListener('click', () => setMenu(button.getAttribute('aria-expanded') !== 'true'));
 button.closest('header').addEventListener('keydown', event => {
     if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
@@ -67,5 +72,10 @@ navigation.addEventListener('keydown', event => {
         }
     }
 });
-mobile.addEventListener('change', updateLayout);
+mobile.addEventListener('change', () => {
+    updateLayout();
+    updateHeaderScrollState();
+});
+window.addEventListener('scroll', updateHeaderScrollState, { passive: true });
 updateLayout();
+updateHeaderScrollState();

@@ -1,7 +1,7 @@
 @extends('layouts.public')
 
 @section('content')
-<div class="container workspace-page calculator-page" data-tone="{{ $tool->category->slug }}">
+<div class="container workspace-page calculator-page {{ $tool->category->slug !== 'code-formatter-minifier' ? 'tool-page-narrow' : '' }}" data-tone="{{ $tool->category->slug }}">
     <x-catalog-breadcrumbs :items="$seo['breadcrumbs']" />
 
     <header class="workspace-heading">

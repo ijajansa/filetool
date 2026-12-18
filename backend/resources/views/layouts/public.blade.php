@@ -4,6 +4,7 @@
 @php($pdfMenuCategories = $menuCategories->filter(fn ($category) => str_ends_with($category->slug, '-pdf') || $category->slug === 'document-converter'))
 @php($formatterMenuCategories = $menuCategories->where('slug', 'code-formatter-minifier'))
 @php($calculatorMenuCategories = $menuCategories->where('slug', 'calculator-converter-tools'))
+@php($developerMenuCategories = $menuCategories->where('slug', 'developer-generators-converters'))
 <!DOCTYPE html>
 <html lang="{{ $website['language'] }}">
 <head>
@@ -54,6 +55,7 @@
                     ['label' => 'PDF', 'categories' => $pdfMenuCategories],
                     ['label' => 'Formatters', 'categories' => $formatterMenuCategories],
                     ['label' => 'Calculators', 'categories' => $calculatorMenuCategories],
+                    ['label' => 'Developer Tools', 'categories' => $developerMenuCategories],
                 ] as $toolMenu)
                     @if($toolMenu['categories']->isNotEmpty())
                         <details class="site-nav-menu">
